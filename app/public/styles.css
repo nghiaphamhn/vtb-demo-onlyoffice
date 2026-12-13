@@ -343,8 +343,9 @@ th {
 
 /* Editor page layout */
 .editor-body {
-  display: flex;
-  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
@@ -352,15 +353,19 @@ th {
 }
 
 .editor-topbar {
-  min-height: 48px;
-  padding: 6px 14px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--border);
   background: #f8fafc;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  flex-shrink: 0;
+  z-index: 9999;
 }
 
 .editor-topbar-left {
@@ -385,26 +390,21 @@ th {
   white-space: nowrap;
 }
 
-.editor-container {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-}
-
-/* Prevent ONLYOFFICE mobile mode (position: fixed) from covering the VietinBank topbar */
-.editor-body > iframe[name="frameEditor"] {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  flex: 1 1 auto !important;
+.editor-container,
+.editor-body iframe {
+  position: fixed !important;
+  top: 48px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
   width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  border: 0;
+  height: calc(100% - 48px) !important;
+  border: 0 !important;
+  z-index: 1;
 }
 
 .editor-loading {
-  padding: 32px 16px;
+  padding: 80px 16px 32px;
   text-align: center;
   color: var(--muted);
   font-size: 15px;
