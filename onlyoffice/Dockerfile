@@ -6,11 +6,11 @@ COPY --chown=ds:ds css/spreadsheeteditor/app.css css/spreadsheeteditor/app.css.g
 COPY --chown=ds:ds css/presentationeditor/app.css css/presentationeditor/app.css.gz /var/www/onlyoffice/documentserver/web-apps/apps/presentationeditor/main/resources/css/
 COPY --chown=ds:ds css/pdfeditor/app.css css/pdfeditor/app.css.gz /var/www/onlyoffice/documentserver/web-apps/apps/pdfeditor/main/resources/css/
 
-# Custom mobile CSS: safely hide only .main-logo without breaking Framework7 navbar/page offsets
+# Custom mobile CSS: collapse ONLY the 26px/34px logo bar while keeping the 56px subnavbar offset intact
 RUN for f in /var/www/onlyoffice/documentserver/web-apps/apps/*/mobile/css/app*.css; do \
       [ -f "$f" ] || continue; \
       chmod u+w "$f" "${f}.gz" 2>/dev/null || true; \
-      printf '\n.navbar.main-navbar .main-logo{display:none!important}\n' >> "$f"; \
+      printf '\n.navbar.main-navbar.navbar-with-logo,.md .navbar.navbar-with-logo,.ios .navbar.navbar-with-logo{height:0!important;min-height:0!important;overflow:hidden!important}.navbar.main-navbar .main-logo{display:none!important}.page.page-with-subnavbar.page-with-logo .page-content{--f7-page-subnavbar-offset:0px!important}.page.page-with-logo .subnavbar{top:0!important}\n' >> "$f"; \
       gzip -k -f "$f"; \
       chown ds:ds "$f" "${f}.gz"; \
     done
