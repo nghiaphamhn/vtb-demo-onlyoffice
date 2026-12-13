@@ -403,6 +403,10 @@ th {
   z-index: 1;
 }
 
+.mobile-back-fab {
+  display: none;
+}
+
 .editor-loading {
   padding: 80px 16px 32px;
   text-align: center;
@@ -597,60 +601,34 @@ th {
     display: none;
   }
 
-  /* Compact editor topbar on mobile */
+  /* On mobile, hide topbar so ONLYOFFICE owns 100% viewport cleanly without UI overlap */
   .editor-topbar {
-    min-height: 46px;
-    padding: 6px 10px;
-    gap: 8px;
-  }
-
-  .editor-topbar-left {
-    gap: 8px;
-  }
-
-  .editor-brand {
-    padding-right: 0;
-    border-right: none;
-  }
-
-  .editor-logo-desktop {
     display: none;
   }
 
-  .editor-logo-mobile {
-    display: block;
-    height: 26px;
-    width: 26px;
+  .editor-container,
+  .editor-body iframe {
+    top: 0 !important;
+    height: 100% !important;
   }
 
-  .back-label {
-    display: none;
-  }
-
-  .editor-topbar .btn-sm {
-    width: auto;
-    min-height: 34px;
-    min-width: 36px;
-    padding: 4px 10px;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-
-  .editor-title {
-    font-size: 14px;
-    flex: 1;
-    min-width: 0;
-  }
-
-  #editor-user,
-  .editor-topbar-right {
-    display: none;
-  }
-
-  #editor-mode {
-    font-size: 11px;
-    padding: 3px 8px;
-    white-space: nowrap;
-    flex-shrink: 0;
+  .mobile-back-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    left: 12px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    opacity: 0.9;
   }
 }
