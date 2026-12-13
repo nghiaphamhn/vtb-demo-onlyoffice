@@ -185,6 +185,7 @@ app.get('/api/editor/config', async (req, res) => {
 
     const userId = String(req.query.userId || config.mockUsers[0].id);
     const mode = req.query.mode === 'view' ? 'view' : 'edit';
+    const editorType = req.query.type === 'mobile' ? 'mobile' : 'desktop';
     const user = config.mockUsers.find((u) => u.id === userId) || config.mockUsers[0];
 
     const meta = await minio.getFileMetadata(filename);
@@ -206,6 +207,7 @@ app.get('/api/editor/config', async (req, res) => {
       mode,
       callbackUrl,
       logoUrl,
+      editorType,
     });
 
     res.json({

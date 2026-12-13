@@ -102,7 +102,11 @@ function openEditor(filename) {
   const userId = userSelect.value || 'user-a';
   const mode = modeSelect.value || 'edit';
   const url = `/editor.html?file=${encodeURIComponent(filename)}&userId=${encodeURIComponent(userId)}&mode=${encodeURIComponent(mode)}`;
-  window.open(url, '_blank');
+  if (window.innerWidth <= 768) {
+    window.location.href = url;
+  } else {
+    window.open(url, '_blank');
+  }
 }
 
 async function loadFiles() {
@@ -121,11 +125,11 @@ async function loadFiles() {
         const typeClass = `type-${f.documentType || 'word'}`;
         return `
           <tr>
-            <td><strong>${escapeHtml(f.name)}</strong></td>
-            <td><span class="type-pill ${typeClass}">${escapeHtml(f.ext || '?')}</span></td>
-            <td>${formatBytes(f.size)}</td>
-            <td>${formatDate(f.lastModified)}</td>
-            <td class="actions-cell">
+            <td data-label="Tên file" class="file-name-cell"><strong>${escapeHtml(f.name)}</strong></td>
+            <td data-label="Loại"><span class="type-pill ${typeClass}">${escapeHtml(f.ext || '?')}</span></td>
+            <td data-label="Kích thước">${formatBytes(f.size)}</td>
+            <td data-label="Cập nhật">${formatDate(f.lastModified)}</td>
+            <td data-label="Thao tác" class="actions-cell">
               <button class="btn btn-primary btn-sm" data-action="open" data-file="${escapeHtml(f.name)}">Mở trình sửa</button>
               <a class="btn btn-secondary btn-sm" href="/api/files/${encodeURIComponent(f.name)}/download">Tải về</a>
               <button class="btn btn-danger btn-sm" data-action="delete" data-file="${escapeHtml(f.name)}">Xóa</button>

@@ -339,19 +339,20 @@ th {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #fff;
 }
 
 .editor-topbar {
-  height: 48px;
-  padding: 0 14px;
+  min-height: 48px;
+  padding: 6px 14px;
   border-bottom: 1px solid var(--border);
   background: #f8fafc;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -360,6 +361,7 @@ th {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex: 1;
 }
 
 .editor-title {
@@ -373,6 +375,7 @@ th {
 .topbar-hint {
   font-size: 12px;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .editor-container {
@@ -382,7 +385,7 @@ th {
 }
 
 .editor-loading {
-  padding: 32px;
+  padding: 32px 16px;
   text-align: center;
   color: var(--muted);
   font-size: 15px;
@@ -391,4 +394,205 @@ th {
 .editor-error {
   color: var(--danger);
   font-weight: 600;
+}
+
+/* ============================================
+   Mobile & Tablet Responsive Optimization
+   ============================================ */
+@media (max-width: 768px) {
+  .container {
+    padding: 14px 12px 32px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .brand-header {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    height: 34px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .session-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .control-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .tip {
+    margin-left: 0;
+    font-size: 12px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  input[type="text"],
+  input[type="file"],
+  select,
+  .btn {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px; /* Prevents iOS Safari zoom on focus */
+  }
+
+  .card-header .btn {
+    width: auto;
+    min-height: 36px;
+    font-size: 13px;
+  }
+
+  /* Transform file table into touch-friendly cards on mobile */
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fcfdff;
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: none;
+    font-size: 13px;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  tbody td.file-name-cell {
+    display: block;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    word-break: break-word;
+  }
+
+  tbody td.file-name-cell::before {
+    display: none;
+  }
+
+  tbody td.actions-cell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  tbody td.actions-cell::before {
+    display: none;
+  }
+
+  tbody td.actions-cell [data-action="open"] {
+    grid-column: 1 / -1;
+  }
+
+  tbody td.actions-cell .btn-sm {
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  tbody td.empty {
+    display: block;
+    text-align: center;
+    padding: 16px 8px;
+  }
+
+  tbody td.empty::before {
+    display: none;
+  }
+
+  /* Compact editor topbar on mobile */
+  .editor-topbar {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .editor-topbar-left {
+    gap: 6px;
+  }
+
+  .editor-logo {
+    height: 22px;
+  }
+
+  .editor-topbar .btn-sm {
+    width: auto;
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  #editor-user,
+  .editor-topbar-right {
+    display: none;
+  }
+
+  #editor-mode {
+    font-size: 11px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
 }

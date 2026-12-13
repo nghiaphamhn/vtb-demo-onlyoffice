@@ -32,6 +32,10 @@
       const file = params.get('file');
       const userId = params.get('userId') || 'user-a';
       const mode = params.get('mode') || 'edit';
+      const isMobile =
+        window.innerWidth <= 768 ||
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      const editorType = params.get('type') || (isMobile ? 'mobile' : 'desktop');
 
       const statusEl = document.getElementById('editor-status');
       const filenameEl = document.getElementById('editor-filename');
@@ -49,7 +53,7 @@
 
       try {
         const res = await fetch(
-          `/api/editor/config?file=${encodeURIComponent(file)}&userId=${encodeURIComponent(userId)}&mode=${encodeURIComponent(mode)}`
+          `/api/editor/config?file=${encodeURIComponent(file)}&userId=${encodeURIComponent(userId)}&mode=${encodeURIComponent(mode)}&type=${encodeURIComponent(editorType)}`
         );
         const data = await res.json();
         if (!res.ok) {

@@ -63,10 +63,11 @@ function rewriteOnlyOfficeInternalUrl(rawUrl) {
   }
 }
 
-function buildEditorConfig({ objectKey, docKey, presignedUrl, user, mode, callbackUrl, logoUrl }) {
+function buildEditorConfig({ objectKey, docKey, presignedUrl, user, mode, callbackUrl, logoUrl, editorType = 'desktop' }) {
   const ext = getExtension(objectKey);
   const isEditable = config.editableExtensions.has(ext);
   const effectiveMode = mode === 'edit' && isEditable ? 'edit' : 'view';
+  const effectiveType = editorType === 'mobile' ? 'mobile' : 'desktop';
 
   const customization = {
     autosave: true,
@@ -89,7 +90,7 @@ function buildEditorConfig({ objectKey, docKey, presignedUrl, user, mode, callba
 
   const editorPayload = {
     documentType: getDocumentType(objectKey),
-    type: 'desktop',
+    type: effectiveType,
     document: {
       fileType: ext,
       key: docKey,
