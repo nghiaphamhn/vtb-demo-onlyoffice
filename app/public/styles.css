@@ -16,8 +16,11 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  padding: 0;
+  overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
@@ -68,6 +71,10 @@ body {
   height: 28px;
   width: auto;
   object-fit: contain;
+}
+
+.editor-logo-mobile {
+  display: none;
 }
 
 .subtitle {
@@ -424,19 +431,34 @@ th {
   }
 
   .brand-header {
-    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .brand-logo {
-    height: 34px;
+    height: 32px;
+    max-width: 100%;
   }
 
   .header h1 {
     font-size: 18px;
+    line-height: 1.25;
   }
 
   .subtitle {
     font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .status-group {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .status-group .badge {
+    font-size: 11px;
+    padding: 4px 9px;
   }
 
   .card {
@@ -577,24 +599,47 @@ th {
 
   /* Compact editor topbar on mobile */
   .editor-topbar {
+    min-height: 46px;
     padding: 6px 10px;
-    gap: 6px;
+    gap: 8px;
   }
 
   .editor-topbar-left {
-    gap: 6px;
+    gap: 8px;
   }
 
-  .editor-logo {
-    height: 22px;
+  .editor-brand {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .editor-logo-desktop {
+    display: none;
+  }
+
+  .editor-logo-mobile {
+    display: block;
+    height: 26px;
+    width: 26px;
+  }
+
+  .back-label {
+    display: none;
   }
 
   .editor-topbar .btn-sm {
     width: auto;
     min-height: 34px;
+    min-width: 36px;
     padding: 4px 10px;
-    font-size: 13px;
+    font-size: 16px;
     white-space: nowrap;
+  }
+
+  .editor-title {
+    font-size: 14px;
+    flex: 1;
+    min-width: 0;
   }
 
   #editor-user,
@@ -606,5 +651,6 @@ th {
     font-size: 11px;
     padding: 3px 8px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 }
