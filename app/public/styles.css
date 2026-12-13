@@ -384,6 +384,18 @@ th {
   min-height: 0;
 }
 
+/* Prevent ONLYOFFICE mobile mode (position: fixed) from covering the VietinBank topbar */
+.editor-body > iframe[name="frameEditor"] {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border: 0;
+}
+
 .editor-loading {
   padding: 32px 16px;
   text-align: center;
