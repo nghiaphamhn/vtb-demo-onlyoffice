@@ -1,0 +1,15 @@
+# Optional override for local development (maps ports to localhost)
+# Usage: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+services:
+  onlyoffice:
+    ports:
+      - "${ONLYOFFICE_PORT:-8080}:80"
+
+  minio:
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+
+  app:
+    ports:
+      - "${APP_PORT:-3000}:3000"

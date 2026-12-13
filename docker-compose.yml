@@ -4,10 +4,9 @@ services:
       context: ./onlyoffice
       dockerfile: Dockerfile
     image: onlyoffice-vietinbank:10.0.0
-    container_name: oo-documentserver
     restart: unless-stopped
-    ports:
-      - "${ONLYOFFICE_PORT:-8080}:80"
+    expose:
+      - "80"
     environment:
       - JWT_ENABLED=true
       - JWT_SECRET=${JWT_SECRET:-super-secret-onlyoffice-jwt-key-change-me}
@@ -23,12 +22,11 @@ services:
 
   minio:
     image: pgsty/minio:latest
-    container_name: oo-minio
     restart: unless-stopped
     command: server /data --console-address ":9001"
-    ports:
-      - "${MINIO_API_PORT:-9000}:9000"
-      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    expose:
+      - "9000"
+      - "9001"
     environment:
       - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minioadmin}
       - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-minioadmin123}
@@ -41,13 +39,12 @@ services:
     build:
       context: ./app
       dockerfile: Dockerfile
-    container_name: oo-demo-app
     restart: unless-stopped
     depends_on:
       - minio
       - onlyoffice
-    ports:
-      - "${APP_PORT:-3000}:3000"
+    expose:
+      - "3000"
     environment:
       - PORT=3000
       - APP_INTERNAL_URL=${APP_INTERNAL_URL:-http://app:3000}
