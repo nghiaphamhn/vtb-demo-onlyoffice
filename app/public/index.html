@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietinBank Docs — ONLYOFFICE Self-Hosted Demo</title>
+  <link rel="icon" type="image/png" href="/vietinbank-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand-header">
+        <img src="/vietinbank-logo.png" alt="VietinBank" class="brand-logo" />
+        <div>
+          <h1>VietinBank Docs Portal</h1>
+          <p class="subtitle">Chỉnh sửa tài liệu trực tuyến &bull; ONLYOFFICE Self-Hosted &bull; MinIO Presigned URL</p>
+        </div>
+      </div>
+      <div class="status-group">
+        <span id="status-minio" class="badge badge-warn">MinIO: đang kiểm tra...</span>
+        <span id="status-oo" class="badge badge-warn">ONLYOFFICE: đang khởi động...</span>
+      </div>
+    </header>
+
+    <section class="card session-bar">
+      <div class="control-group">
+        <label for="user-select">Người dùng giả lập (Co-editing):</label>
+        <select id="user-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="mode-select">Chế độ mở:</label>
+        <select id="mode-select">
+          <option value="edit">Chỉnh sửa (Edit)</option>
+          <option value="view">Chỉ xem (View)</option>
+        </select>
+      </div>
+      <div class="tip">
+        Mẹo test cộng tác: Mở cùng 1 file với <strong>User A</strong>, sau đó đổi sang <strong>User B</strong> và mở tiếp ở tab mới.
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Tải file lên MinIO</h2>
+        <form id="upload-form" class="inline-form">
+          <input type="file" id="file-input" accept=".docx,.xlsx,.pptx,.doc,.xls,.ppt,.odt,.ods,.odp,.rtf,.txt,.csv,.pdf" required />
+          <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+        <p class="hint">Hỗ trợ: .docx, .xlsx, .pptx, .odt, .ods, .odp, .csv, .txt, .pdf (tối đa 50MB)</p>
+      </div>
+
+      <div class="card">
+        <h2>Tạo nhanh file mới</h2>
+        <form id="create-form" class="inline-form">
+          <input type="text" id="new-file-name" placeholder="Tên file (vd: BaoCao_Thang12)" required />
+          <select id="new-file-type">
+            <option value="docx">Word (.docx)</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="pptx">PowerPoint (.pptx)</option>
+          </select>
+          <button type="submit" class="btn btn-success">Tạo mới</button>
+        </form>
+        <p class="hint">Tạo file trống trực tiếp trên MinIO và mở sửa ngay lập tức.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Danh sách tài liệu trên MinIO</h2>
+        <button id="refresh-btn" class="btn btn-secondary">Làm mới</button>
+      </div>
+      <div id="toast" class="toast hidden"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tên file</th>
+              <th>Loại</th>
+              <th>Kích thước</th>
+              <th>Cập nhật lần cuối</th>
+              <th class="actions-col">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="file-list">
+            <tr><td colspan="5" class="empty">Đang tải danh sách...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
