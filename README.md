@@ -34,6 +34,7 @@ Trình duyệt ──► App (Express :3000)
 ## Hướng dẫn test các tính năng chính
 
 - **Sửa trực tiếp & Force Save:** Mở file `Welcome_OnlyOffice_Demo.docx`, gõ nội dung, bấm `Ctrl+S` (nút Save). Quay lại trang chủ bấm **Làm mới** sẽ thấy thời gian cập nhật & kích thước file trên MinIO thay đổi ngay lập tức.
+- **Tự động lưu về MinIO (Auto-assembly):** Document Server tự force-save mỗi ~1 phút khi có thay đổi (callback `status=6`), không cần bấm `Ctrl+S` hay đóng editor. Đổi chu kỳ trong [`onlyoffice/local-production-linux.json`](onlyoffice/local-production-linux.json) (`interval`), sau đó chạy `docker compose up -d --build onlyoffice`.
 - **Cộng tác nhiều người (Co-editing):**
   1. Chọn `Nguyễn Văn A` + chế độ `Chỉnh sửa`, bấm **Mở trình sửa**.
   2. Quay lại tab danh sách, đổi sang `Trần Thị B`, bấm **Mở trình sửa** cùng file đó ở tab thứ 2.

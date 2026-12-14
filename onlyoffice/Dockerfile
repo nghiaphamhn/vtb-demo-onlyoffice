@@ -1,5 +1,11 @@
 FROM onlyoffice/documentserver:latest
 
+# Auto-assembly: periodically force-save edited documents (callback status=6) so changes
+# are persisted to MinIO while users are still editing, without needing Ctrl+S or closing the editor.
+# Uses local-production-linux.json (loaded after local.json by node-config, NODE_ENV=production-linux)
+# so the entrypoint's edits to local.json (JWT, etc.) do not overwrite it.
+COPY --chown=ds:ds local-production-linux.json /etc/onlyoffice/documentserver/local-production-linux.json
+
 # Custom desktop CSS hiding #header-logo (preserving AGPL v3 LICENSE & About legal notices)
 COPY --chown=ds:ds css/documenteditor/app.css css/documenteditor/app.css.gz /var/www/onlyoffice/documentserver/web-apps/apps/documenteditor/main/resources/css/
 COPY --chown=ds:ds css/spreadsheeteditor/app.css css/spreadsheeteditor/app.css.gz /var/www/onlyoffice/documentserver/web-apps/apps/spreadsheeteditor/main/resources/css/
